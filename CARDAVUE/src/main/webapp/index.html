@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARDAVUE Home</title>
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+	<!-- Navbar -->
+	<nav class="navbar">
+		<div class="brand">CARDAVUE</div>
+		<div class="nav-links">
+			<a href="#">Home</a> <a href="ourProducts">Products</a> <a
+				href="login.html">Sign in</a>
+		</div>
+	</nav>
+
+	<!-- Slideshow -->
+	<div class="slideshow-container">
+		<img src="images/cardamom1.jpg" alt="Cardamom Image 1"
+			class="slide active"> <img src="images/cardamom2.jpg"
+			alt="Cardamom Image 2" class="slide"> <img
+			src="images/cardamom3.jpg" alt="Cardamom Image 3" class="slide">
+		<div class="caption" id="caption">CARDAVUE</div>
+	</div>
+
+	<section class="product-container">
+    <h2>OUR PRODUCTS</h2>
+    <hr>
+    <p>Explore our premium quality spices and products sourced directly from Idukki.</p>
+    
+    <!-- Embed servlet content -->
+    <div style="text-align: center; margin-top: 15px;">
+        <iframe src="ourProducts" style="width: 90%; height: 800px; border: none; border-radius: 10px;"></iframe>
+    </div>
+</section>
+
+
+	<!-- About Us -->
+<section class="about-container">
+    <h2>About Us</h2>
+    <hr>
+    <p>We deliver fresh spices from the heart of Idukki straight to your home. Quality guaranteed!</p>
+    
+    <!-- Embed About Us page -->
+    <div style="text-align: center; margin-top: 15px;">
+        <iframe src="aboutus.html" 
+                style="width: 100%; height: 700px; border: none; border-radius: 20px;">
+        </iframe>
+    </div>
+</section>
+
+	<script>
+        
+        let slides = document.querySelectorAll(".slide");
+        const caption = document.getElementById('caption');
+        const captions = [
+            "CARDAVUE",
+            "From Idukki's Heart to your Home...",
+            "Premium Quality Spices"
+        ];
+        let index = 0;
+
+        function showSlide() {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            caption.textContent = captions[index];
+            index = (index + 1) % slides.length;
+        }
+
+        setInterval(showSlide, 2000);
+    </script>
+
+</body>
+</html>
